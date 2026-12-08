@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Executive Summary Template — Website Performance + QA Fix Sprint</title>
+</head>
+<body>
+  <h1>48-Hour Website Performance + QA Fix Sprint — Executive Summary</h1>
+  <p><strong>Client:</strong> {{company}} | <strong>Target URL:</strong> {{website}} | <strong>Date:</strong> {{date}}</p>
+  <h2>What Was Measured</h2>
+  <p>Up to 5 public pages via automated GET navigation (Playwright, local Lighthouse mobile &amp; desktop, and @axe-core/playwright automated checks).</p>
+  <h2>Prioritized Findings</h2>
+  <p>{{findings_table}}</p>
+  <h2>Changes Implemented (Authorized Scope)</h2>
+  <p>{{changes_summary}}</p>
+  <h2>What Was Not Tested</h2>
+  <ul>
+    <li>Authenticated or gated pages, form submissions, and payment flows.</li>
+    <li>Manual screen-reader/keyboard WCAG certification.</li>
+    <li>Security, penetration, or vulnerability testing.</li>
+  </ul>
+</body>
+</html>

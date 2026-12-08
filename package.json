@@ -1,0 +1,31 @@
+{
+  "name": "site-fix-agent",
+  "version": "0.1.0",
+  "description": "Local-first website technical QA and performance auditing CLI for productized sprints.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "audit": "tsx src/cli.ts audit",
+    "leads:import": "tsx src/cli.ts leads:import",
+    "leads:dedupe": "tsx src/cli.ts leads:dedupe",
+    "leads:queue": "tsx src/cli.ts leads:queue",
+    "pipeline:daily": "tsx src/cli.ts pipeline:daily",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "chrome-launcher": "^1.1.2",
+    "commander": "^12.1.0",
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.5.2",
+    "lighthouse": "^12.2.1",
+    "playwright": "^1.49.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "maxPages": 5,
+  "concurrency": 2,
+  "delayMs": 750,
+  "timeoutMs": 20000,
+  "sameHostOnly": true,
+  "respectRobotsTxt": true,
+  "oversizedImageBytes": 300000,
+  "runLighthouse": true,
+  "outputDir": "output",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 site-fix-agent/0.1"
+}

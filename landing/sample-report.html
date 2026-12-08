@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample Report — 48-Hour Website QA Fix Sprint</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 40px 20px; color: #111827; background: #f8fafc; line-height: 1.6; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .finding { border-left: 4px solid #ea580c; padding: 10px 14px; background: #fff7ed; margin: 14px 0; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Sample Audit Deliverable (Redacted Example)</h1>
+    <p><strong>Scope:</strong> 5 public marketing pages | <strong>Method:</strong> Playwright + local Lighthouse + @axe-core/playwright (automated checks only, not WCAG certification).</p>
+
+    <div class="finding">
+      <strong>Problem:</strong> Unoptimized hero PNG (1.8 MB) on homepage<br />
+      <strong>Evidence:</strong> <code>/assets/hero.png</code> transferred 1,842 KB on initial mobile load.<br />
+      <strong>Likely impact:</strong> Slows Largest Contentful Paint on mobile connections.<br />
+      <strong>Recommended fix:</strong> Convert to responsive WebP/AVIF and add explicit width/height attributes.<br />
+      <strong>Confidence:</strong> high
+    </div>
+
+    <div class="finding">
+      <strong>Problem:</strong> Uncaught JavaScript TypeError on pricing page<br />
+      <strong>Evidence:</strong> <code>Cannot read properties of null (reading 'addEventListener')</code> in <code>pricing.js</code>.<br />
+      <strong>Likely impact:</strong> Billing toggle fails to respond for visitors on that route.<br />
+      <strong>Recommended fix:</strong> Guard DOM selector before attaching listener.<br />
+      <strong>Confidence:</strong> high
+    </div>
+
+    <p><a href="index.html">Back to Sprint Overview</a></p>
+  </main>
+</body>
+</html>
