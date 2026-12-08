@@ -4,7 +4,9 @@ import { Command } from 'commander';
 import { runBrowserCrawlAudit } from './audit/browser.js';
 import { runLighthouseAudits } from './audit/lighthouse.js';
 import { queueLeadsToPipeline } from './leads/export.js';
+import { generateOutreachDrafts } from './leads/draft.js';
 import { dedupeLeadsFile, importLeadsFile } from './leads/import.js';
+import { initDeliveryFolder } from './pipeline/delivery.js';
 import { defaultAuditConfig, getApprovedAuditQueue, markLeadAudited, resolveDataPath } from './pipeline/store.js';
 import { writeFindingsCsv } from './report/csv.js';
 import { writeHtmlSummary } from './report/html.js';
@@ -164,6 +166,26 @@ program
       await markLeadAudited(pipelinePath, lead.website, topIssue);
     }
     console.log(`Completed daily audit run for ${queue.length} approved lead(s).`);
+  });
+
+program
+  .command('outreach:draft')
+  .option('--output <dir>', 'Audit output directory', 'output')
+  .action(async (opts) => {
+    const res = await generateOutreachDrafts(resolveDataPath('pipeline.csv'), opts.output);
+    console.log(`Generated ${res.generated} human-review outreach draft(s).`);
+    for (const p of res.draftPaths) {
+      console.log(` - ${p}`);
+    }
+  });
+
+program
+  .command('delivery:init')
+  .argument('<hostname>', 'Client hostname for delivery package')
+  .option('--dir <dir>', 'Base delivery directory', 'delivery')
+  .action(async (hostname: string, opts) => {
+    const dir = await initDeliveryFolder(hostname, opts.dir);
+    console.log(`Initialized delivery package at ${dir}`);
   });
 
 // Only parse CLI args when executed directly (not when imported in tests)

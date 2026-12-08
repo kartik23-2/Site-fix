@@ -11,6 +11,8 @@
     "leads:dedupe": "tsx src/cli.ts leads:dedupe",
     "leads:queue": "tsx src/cli.ts leads:queue",
     "pipeline:daily": "tsx src/cli.ts pipeline:daily",
+    "outreach:draft": "tsx src/cli.ts outreach:draft",
+    "delivery:init": "tsx src/cli.ts delivery:init",
     "test": "vitest run"
   },
   "dependencies": {
