@@ -46,6 +46,7 @@ export async function readLeadsCsv(filePath: string): Promise<LeadRecord[]> {
     const raw = await fs.readFile(filePath, 'utf8');
     if (!raw.trim()) return [];
     const records = parse(raw, {
+      bom: true,
       columns: true,
       skip_empty_lines: true,
       trim: true
@@ -56,10 +57,10 @@ export async function readLeadsCsv(filePath: string): Promise<LeadRecord[]> {
       const status = VALID_STATUSES.includes(rawStatus) ? rawStatus : 'NEW';
       return {
         company: row.company ?? '',
-        website: row.website ?? '',
+        website: row.website || row.url || '',
         contact_page: row.contact_page ?? row.public_contact_page ?? '',
         source: row.source ?? row.source_url ?? '',
-        observed_issue: row.observed_issue ?? row.public_evidence ?? '',
+        observed_issue: row.observed_issue ?? row.public_evidence ?? row.confirmed_findings ?? '',
         audit_date: row.audit_date ?? '',
         status,
         last_contact: row.last_contact ?? '',

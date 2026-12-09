@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildOutreachDraft } from '../src/leads/draft.js';
+import { readLeadsCsv } from '../src/leads/import.js';
 import { initDeliveryFolder } from '../src/pipeline/delivery.js';
 import type { AuditSummary, LeadRecord } from '../src/types.js';
 
@@ -63,6 +64,26 @@ describe('outreach draft and delivery scaffold', () => {
     const diff = await fs.readFile(path.join(root, 'patch', 'changes.diff'), 'utf8');
     expect(readme).toContain('acme.example.com');
     expect(diff).toContain('git diff');
+
+    await fs.rm(tmpBase, { recursive: true, force: true });
+  });
+
+  it('parses UTF-8 BOM CSV with confirmed_findings and source_url columns', async () => {
+    const tmpBase = await fs.mkdtemp(path.join(os.tmpdir(), 'sfa-leads-'));
+    const csvPath = path.join(tmpBase, 'inbox.csv');
+    await fs.writeFile(
+      csvPath,
+      '\uFEFFcompany,website,confirmed_findings,status,contact_page,source_url\nAcme,https://acme.example,Contrast issue,completed,https://acme.example/contact,https://source.example\n',
+      'utf8'
+    );
+
+    const leads = await readLeadsCsv(csvPath);
+    expect(leads).toHaveLength(1);
+    expect(leads[0].company).toBe('Acme');
+    expect(leads[0].website).toBe('https://acme.example');
+    expect(leads[0].observed_issue).toBe('Contrast issue');
+    expect(leads[0].status).toBe('NEW');
+    expect(leads[0].source).toBe('https://source.example');
 
     await fs.rm(tmpBase, { recursive: true, force: true });
   });
